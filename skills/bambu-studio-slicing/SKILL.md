@@ -1,0 +1,25 @@
+---
+name: bambu-studio-slicing
+description: Prepare and verify Bambu Studio projects from multipart STEP. Use for FDM orientation, material assignment, beam interlocking, local infill and wall modifiers, and fit-test plates.
+---
+
+# Prepare and inspect the actual plate
+
+Open the registered STEP with its named bodies. Keep rigid and flexible parts of each co-printed half together under one object. Preserve their transforms when merging. Place independently moving halves separately. Set printer, nozzle diameter and flow type, plate, layer height and the exact project filaments. Expand Objects to verify each child part's assignment. Inspect the first layer, contact face finish, unsupported starts, bridging and loaded feature orientation. Keep an editable 3MF with the STEP revision.
+
+## Integrated material joints
+
+1. For projects that rely on a co-printed interlock, select **Process → Global → Others → Advanced → Use beam interlocking**. Enable Advanced view if needed. Assign different project filaments to the two regions. Record width, direction, beam layers, depth and boundary avoidance. Bambu's H2C starting values are 0.8 mm, 22.5°, 2, 2 and 2. Width uses millimetres. The depth and avoidance fields are counts. [H2C manual, §6.1.3](https://csm.bblcdn.com/hub/eff78da43720461787dc8bbe5fa0372d.pdf#page=81)
+2. Slice the intended plate. In **Preview → Filament**, isolate interior layers inside every working interface. Step through a complete repeat of the beam stack. Look for alternating fingers across the boundary. Inspect the exposed face for unwanted rigid material. A colored skin or a checked box alone cannot demonstrate engagement. For a new joint, compare an otherwise identical beams-off slice at the same XY and Z. Save the on version as the deliverable.
+3. If both previews look alike, verify common object, distinct assignments, contact geometry, thickness and distance from free surfaces. Boundary avoidance can remove the entire candidate region. Widen or bury the root where space permits, then slice again. Review both an annular guard and a flat seat when both exist. [Bambu Studio beam generation](https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/Interlocking/InterlockingGenerator.cpp)
+4. Preview establishes the toolpath. To qualify retention, peel or push out a representative pad, then cycle it in the actual loading direction. Record interface separation, layer fracture or deformation separately.
+
+## Load paths and local process settings
+
+Choose global infill for roof support, weight and stiffness. A trial such as 15% gyroid is appropriate to evaluate a lightly loaded shell. Use continuous perimeters, orientation and a filleted root to carry latch or lug loads. An extra wall can consume all available space in a thin section.
+
+For a localized trial, right-click the object in **Prepare → Objects → Add modifier**, choose a box, cylinder or custom volume, and position it across the loaded root and its supporting wall. Select the modifier in the tree and override **Strength → Wall loops** and **Sparse infill density**. A 4-wall, 90% trial is one candidate for a rigid lug with sufficient internal space. Keep the mask clear of compliant linings, air gaps and flexure hinges. Repeat at each loaded feature, including the mating shoulders when appropriate. [Bambu modifier walkthrough](https://forum.bambulab.com/t/using-modifiers-in-bambu-studio/111880)
+
+Inspect **Preview → Line Type** through the root, at the mask edge, and in an unaffected wall. Confirm extra continuous paths or denser infill where material exists. Look for newly introduced internal boundaries and discontinuous perimeter paths. If the root already slices solid with walls, increasing sparse density adds nothing there. Compare the marked area with a baseline slice when the effect is unclear. Use a physical cycle test to check torque, wear and crack initiation.
+
+For fit coupons preserve the actual mating geometry, print orientation and loaded interfaces while removing untested bulk. Check first layer, thin walls, minimum clearance, supports, warning messages, time and material estimates after the final slice. Record which test is still physical. When asked only to slice, finish in Preview.
