@@ -1,11 +1,13 @@
 ---
 name: bambu-studio-slicing
-description: Prepare and verify Bambu Studio projects from multipart STEP. Use for FDM orientation, material assignment, beam interlocking, local infill and wall modifiers, and fit-test plates.
+description: Prepare and verify Bambu Studio projects from multipart STEP. Use for part orientation, supported face finish, material assignment, beam interlocking, local strength modifiers and fit-test plates.
 ---
 
 # Prepare and inspect the actual plate
 
 Open the registered STEP with its named bodies. Keep rigid and flexible parts of each co-printed half together under one object. Preserve their transforms when merging. Place independently moving halves separately. Set printer, nozzle diameter and flow type, plate, layer height and the exact project filaments. Expand Objects to verify each child part's assignment. Inspect the first layer, contact face finish, unsupported starts, bridging and loaded feature orientation. Keep an editable 3MF with the STEP revision.
+
+For a broad flat face above support, follow the [supported-face setup and layer check](references/supported-flat-faces.md). Select the exact support-interface grade and check the first model paths above it.
 
 ## Integrated material joints
 
