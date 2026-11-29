@@ -39,3 +39,9 @@ For fit coupons preserve the actual mating geometry, print orientation and loade
 Reopen the editable project in the target Studio version. Check for substitutions on import, especially settings repeated inside modifier children. An unrecognized sparse infill option may be replaced in every mask even after a successful command-line slice. Choose a pattern in that version's **Sparse infill pattern** menu and repeat the affected layer checks. Cubic is one supported choice. Bambu Studio maintains separate option lists for sparse and solid infill. [Bambu Studio process settings](https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp)
 
 When delivering both files, identify the editable project and the plate exported from the inspected Preview. Ensure a derived project's thumbnails show its actual geometry. Take time, material totals and nozzle grouping from that final plate. On each contact land check for rigid paths reaching the exposed flexible surface as well as the alternating paths at its buried root.
+
+## Before sending a print
+
+For an authorized print, open **Device → Status** on the target printer, start **Camera**, and wait for a sharp image marked **Live**. Inspect the physical plate for a previous part, a prime tower, loose filament or tools. If the feed is unavailable or an area is obscured, identify what you could see and ask the operator to check the remaining area before sending. A completed previous job or an idle status alone cannot establish that someone cleared the bed.
+
+In **Print plate**, confirm the same printer, plate and synced AMS slots. Send the job once, then verify its name and status under **Device → Printing Progress**. If the upload result is unclear, check the device before retrying.
