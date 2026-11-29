@@ -9,6 +9,16 @@ Open the registered STEP with its named bodies. Keep rigid and flexible parts of
 
 For a broad flat face above support, follow the [supported-face setup and layer check](references/supported-flat-faces.md). Select the exact support-interface grade and check the first model paths above it.
 
+## Bed placement and early cooling
+
+When preparing a plate for a loaded machine, use **Sync from Device** and recheck the material assigned to each model part. Keep automatic filament grouping enabled unless a verified compatibility constraint requires a specific nozzle. Read the resulting grouping in Preview. Project filament numbers, AMS slots and nozzle positions identify different things.
+
+For an adhesion trial, identify the physical side fan on the target printer. Move complete objects away from its outlet while preserving their orientation and the alignment of co-printed bodies. Keep the objects, brims and prime tower within the area reachable by their assigned nozzles. After slicing, check the first-layer footprints and the gap between parts. Use the physical bed axes when reporting clearance, since the viewport can rotate.
+
+In each active filament's **Cooling** tab, set the requested initial layer count and speed for both **Part cooling fan** and **Auxiliary part cooling fan**. Check any independently controlled additional part fan the printer exposes. For example, on an H2C fit plate with PLA Basic and TPU for AMS, use **4 layers at 0%** when testing that adhesion change. Retain the material profile's subsequent cooling and the machine's hotend, chamber and exhaust controls. Choose the layer count per trial. [Bambu Studio filament cooling fields](https://github.com/bambulab/BambuStudio/blob/master/resources/profiles_template/Template/filament/filament_pla_template.json)
+
+Export the locally sliced plate and follow the fan commands from startup through the first layer after the hold. On the H2C, inspect `M106 S…` or `M106 P1 S…` for part cooling and `M106 P2 S…` for the standard auxiliary fan. Track the last commanded speed across layers, object starts and tool changes. A startup fan pulse can end before model deposition. Confirm both channels hold the requested speed during deposition and resume the profile schedule afterward. Record adhesion from a physical print when one is run. [Bambu Studio auxiliary fan definitions](https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.hpp)
+
 ## Integrated material joints
 
 1. For projects that rely on a co-printed interlock, select **Process → Global → Others → Advanced → Use beam interlocking**. Enable Advanced view if needed. Assign different project filaments to the two regions. Record width, direction, beam layers, depth and boundary avoidance. Bambu's H2C starting values are 0.8 mm, 22.5°, 2, 2 and 2. Width uses millimetres. The depth and avoidance fields are counts. [H2C manual, §6.1.3](https://csm.bblcdn.com/hub/eff78da43720461787dc8bbe5fa0372d.pdf#page=81)
