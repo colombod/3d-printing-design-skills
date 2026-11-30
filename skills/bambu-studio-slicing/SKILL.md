@@ -9,6 +9,8 @@ Open the registered STEP with its named bodies. Keep rigid and flexible parts of
 
 For a broad flat face above support, follow the [supported-face setup and layer check](references/supported-flat-faces.md). Select the exact support-interface grade and check the first model paths above it.
 
+For an inward-growing circular wall, slice upright in its intended profile. In **Preview → Line Type**, follow the inner perimeter from the first narrowing layer through the final lip. Compare successive layers at several positions around the circle, including seams. At 0.20 mm layers and a 0.42 mm line, a 60° taper above the bed advances about 0.115 mm per layer, leaving about 73% nominal projected overlap for two equal-width lines. Use the emitted widths and paths for the actual part. At the first flexible layer switch to **Filament** and check what lies directly below its free edge. Locate any bridge paths relative to the opening and the buried interlock. A successful slice with supports off can still leave a loose strand. A short full-circumference sample cut through the transition preserves the curvature for checking underside finish and adhesion on the machine. [MakerWorld tests on line detachment](https://forum.bambulab.com/t/3-ways-to-reduce-line-detachment-in-dome-structures/192368)
+
 ## Bed placement and early cooling
 
 When preparing a plate for a loaded machine, use **Sync from Device** and recheck the material assigned to each model part. Keep automatic filament grouping enabled unless a verified compatibility constraint requires a specific nozzle. Read the resulting grouping in Preview. Project filament numbers, AMS slots and nozzle positions identify different things.
