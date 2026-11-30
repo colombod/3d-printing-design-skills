@@ -44,6 +44,10 @@ Reopen the editable project in the target Studio version. Check for substitution
 
 When delivering both files, identify the editable project and the plate exported from the inspected Preview. Ensure a derived project's thumbnails show its actual geometry. Take time, material totals and nozzle grouping from that final plate. On each contact land check for rigid paths reaching the exposed flexible surface as well as the alternating paths at its buried root.
 
+## Compare cost, time and quality
+
+In **Preview → Slicing Result → Total Estimation**, record Cost, total time, model filament and total filament for the exact plate. Report currency only when the filament profile pricing establishes it. Treat Cost as estimated filament expense. Compare the prime tower and support usage before changing model geometry. Reslice one change at a time against the same baseline and check contact surfaces, dimensional fit, loaded walls and material transitions before adopting a saving.
+
 ## Before sending a print
 
 For an authorized print, open **Device → Status** on the target printer, start **Camera**, and wait for a sharp image marked **Live**. Inspect the physical plate for a previous part, a prime tower, loose filament or tools. If the feed is unavailable or an area is obscured, identify what you could see and ask the operator to check the remaining area before sending. A completed previous job or an idle status alone cannot establish that someone cleared the bed.
