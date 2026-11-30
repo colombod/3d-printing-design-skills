@@ -32,11 +32,7 @@ Export the locally sliced plate and follow the fan commands from startup through
 
 ## Load paths and local process settings
 
-Choose global infill for roof support, weight and stiffness. A trial such as 15% gyroid is appropriate to evaluate a lightly loaded shell. Use continuous perimeters, orientation and a filleted root to carry latch or lug loads. An extra wall can consume all available space in a thin section.
-
-For a localized trial, right-click the object in **Prepare → Objects → Add modifier**, choose a box, cylinder or custom volume, and position it across the loaded root and its supporting wall. Select the modifier in the tree and override **Strength → Wall loops** and **Sparse infill density**. A 4-wall, 90% trial is one candidate for a rigid lug with sufficient internal space. Keep the mask clear of compliant linings, air gaps and flexure hinges. Repeat at each loaded feature, including the mating shoulders when appropriate. [Bambu modifier walkthrough](https://forum.bambulab.com/t/using-modifiers-in-bambu-studio/111880)
-
-Inspect **Preview → Line Type** through the root, at the mask edge, and in an unaffected wall. Confirm extra continuous paths or denser infill where material exists. Look for newly introduced internal boundaries and discontinuous perimeter paths. If the root already slices solid with walls, increasing sparse density adds nothing there. Compare the marked area with a baseline slice when the effect is unclear. Use a physical cycle test to check torque, wear and crack initiation.
+For infill selection, local reinforcement and surface defects, use the [infill and modifier troubleshooting guide](references/infill-and-modifiers.md). For a lock on a cosmetic cylinder, start local reinforcement trials with sparse infill alone. Let the modifier inherit wall settings. If extra walls are needed around the lock height, apply them over the full circumference of the rigid shell and check both ends of the height interval.
 
 For fit coupons preserve the actual mating geometry, print orientation and loaded interfaces while removing untested bulk. Check first layer, thin walls, minimum clearance, supports, warning messages, time and material estimates after the final slice. Record which test is still physical. When asked only to slice, finish in Preview.
 
