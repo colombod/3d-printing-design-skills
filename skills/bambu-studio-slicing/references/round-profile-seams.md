@@ -57,4 +57,22 @@ A factorial study measuring side and top roughness across PLA, recycled PLA and 
 
 In the carrier trial, a conventional rear seam on an earlier ring received favourable physical feedback. Random placement on the subsequent carrier produced visible bumps. Local infill-only reinforcement removed modifier-edge toolpath breaks in a separate comparison. A Bambu contributor reported that standard and high-flow nozzles behaved differently at scarf restarts and advised against scarf on high-flow nozzles. [Bambu nozzle investigation](https://github.com/bambulab/BambuStudio/issues/11659#issuecomment-5139229635)
 
-For the follow-up, two 6 mm sections of the actual tapered base were sliced for the same standard nozzle and PLA profile. One used a plain rear seam, the other a 10 mm exterior scarf. Both commanded 200 mm/s over the inspected exterior. G-code showed rising extrusion on 0/24 and 24/24 inspected layers respectively. This verifies the experiment; physical finish ranking is pending. Compare the cooled join, surrounding sheen and any hollow requiring filler before choosing a production profile. If the next question is speed, keep the chosen seam and material settings fixed and vary exterior speed alone. A small sample omits the full part's layer timing and tool changes.
+For the follow-up, two 6 mm sections of the actual tapered base were sliced for the same standard nozzle and PLA profile. One used a plain rear seam, the other a 10 mm exterior scarf. Both commanded 200 mm/s over the inspected exterior. G-code showed rising extrusion on 0/24 and 24/24 inspected layers respectively. The physical comparison below used those two profiles.
+
+### Run and read a marked pair on one plate
+
+Print both objects by layer in the same job so they share startup, material and nozzle. Apply the seam override per object. Engrave a shallow A or B on the inside top land at the rear, outside the wall being judged. This preserves identification after removal and gives both photographs the same clock reference. Check both letters in Preview. Inspect each object's outer extrusion along its length to verify which one actually ramps.
+
+The tested rings were 88.1 mm in diameter and 6 mm tall. Both used Jade White PLA Basic, a standard 0.4 mm nozzle, 0.20 mm layers, two Classic walls in inner/outer order, 0.42 mm exterior line width, 220 °C and a 0.99 flow ratio. The 200 mm/s value above is the programmed feed. These settings describe the comparison and do not establish an optimal speed or temperature.
+
+In the existing Studio window, check the camera and confirm any hidden plate edge is clear. Check spool details in Device, then match Preview's nozzle grouping to the final send dialog after nozzle mapping finishes. In this run the operator expected A2, while Studio identified Jade White PLA Basic in A3 feeding the right standard nozzle. Both marked objects went to that verified route. The final slice estimated 36 min 3 s, 20.31 g and a profile-based cost of 0.32 for the pair.
+
+**Physical decision.** The plain rear seam on A showed a narrow vertical column of aligned layer ends. B's local 10 mm rear exterior scarf showed a subtler change in sheen and a small irregularity at the top edge. The operator confirmed the specimen identities and chose B for the next carrier's PLA exterior. The photographs differed in focus and lighting. Ridge height and polishing effort were not measured.
+
+Carry B forward on the rigid exterior and retain the flexible-seat settings. Check the full-height carrier under side lighting because the short PLA coupons omit its layer timing, lid and TPU changes. If sheen still varies, compare outer-wall speed on another marked pair with the chosen seam, spool, temperature, flow and cooling fixed.
+
+### Diagnose the broad faces separately
+
+The same carrier showed sparse infill through both bed-facing exterior skins. Its three bottom layers at 0.20 mm gave 0.60 mm of nominal solid skin. The proposed next trial is five bottom layers (1.00 mm) on the base and lid. Check each part's print orientation and step through Preview to count continuous solid layers above the bed before sparse infill starts. Compare the cooled faces under the same light. The ring trial tested only the cylindrical finish and provides no physical result for the thicker skins.
+
+Keep fit observations with the full-part record. The tested USB cable fit the 15 mm under-puck bay, and the operator accepted puck height. Slight movement remained. Measure sideways play and specify radial or diametral clearance before changing the cradle; changing the upper ring at the same time would obscure which adjustment worked.
